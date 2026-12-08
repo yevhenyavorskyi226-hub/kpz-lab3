@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Kpz.Lab3.Api/Kpz.Lab3.Api.csproj" />
+  <Project Path="Kpz.Lab3.Tests/Kpz.Lab3.Tests.csproj" />
+</Solution>

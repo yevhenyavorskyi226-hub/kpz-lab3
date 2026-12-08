@@ -1,0 +1,12 @@
+-- План черги заявок з індексом IX_ServiceRequests_ScheduledDate_SlotStart (після оптимізації)
+-- ORDER BY ScheduledDate DESC, SlotStart DESC, Id DESC OFFSET 400 ROWS FETCH NEXT 20 ROWS ONLY
+|--Top(OFFSET EXPRESSION:((400)),TOP EXPRESSION:((20)))
+     |--Index Scan(OBJECT:([ServiceRequests].[IX_ServiceRequests_ScheduledDate_SlotStart]), ORDERED BACKWARD)
+     |--Clustered Index Seek(OBJECT:([ServiceRequests].[PK_ServiceRequests]), LOOKUP ORDERED FORWARD)
+     |--Clustered Index Seek(OBJECT:([Addresses].[PK_Addresses]))
+     |--Clustered Index Seek(OBJECT:([Clients].[PK_Clients]))
+
+-- Той самий порядок без індексу (як до оптимізації: ORDER BY ScheduledDate DESC, SlotStart, Id)
+|--Top(OFFSET EXPRESSION:((400)),TOP EXPRESSION:((20)))
+     |--Sort(ORDER BY:([ScheduledDate] DESC, [SlotStart] ASC, [Id] ASC))
+          |--Clustered Index Scan(OBJECT:([ServiceRequests].[PK_ServiceRequests]))

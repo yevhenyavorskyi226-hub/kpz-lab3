@@ -1,0 +1,22 @@
+      Failed to determine the https port for redirect.
+  Passed Kpz.Lab3.Tests.RequestsApiTests.CreateRequest_WithInvalidSlot_Returns400 [135 ms]
+  Passed Kpz.Lab3.Tests.RequestsApiTests.InvalidStatusTransition_Returns409 [148 ms]
+  Passed Kpz.Lab3.Tests.RequestsApiTests.DeleteNewRequest_Returns204_ThenRepeatedDeleteReturns404 [32 ms]
+  Passed Kpz.Lab3.Tests.RequestsApiTests.AssignTechnician_WithOverlappingSlot_Returns409_AndRepeatedAssignIsIdempotent [77 ms]
+  Passed Kpz.Lab3.Tests.RequestsApiTests.FullLifecycle_RecordsWorkAndMaterials_AndCalculatesTotal [149 ms]
+  Passed Kpz.Lab3.Tests.RequestsApiTests.CreateRequest_WithAddressOfAnotherClient_Returns422 [14 ms]
+  Passed Kpz.Lab3.Tests.RequestsApiTests.TechnicianSchedule_OnlyOwnerOrDispatcher [24 ms]
+  Passed Kpz.Lab3.Tests.RequestsApiTests.GetRequests_FiltersAndPaginates [32 ms]
+  Passed Kpz.Lab3.Tests.RequestsApiTests.Technician_SeesOnlyOwnRequests_AndGets403ForForeignRequest [44 ms]
+      Failed to determine the https port for redirect.
+  Passed Kpz.Lab3.Tests.ErrorHandlingTests.UnhandledException_Returns500ProblemDetails_WithDetailOnlyInDevelopment(environment: "Development", detailVisible: True) [157 ms]
+  Passed Kpz.Lab3.Tests.ErrorHandlingTests.UnhandledException_Returns500ProblemDetails_WithDetailOnlyInDevelopment(environment: "Production", detailVisible: False) [56 ms]
+  Passed Kpz.Lab3.Tests.ClientsApiTests.GetClients_AsTechnician_Returns403 [< 1 ms]
+  Passed Kpz.Lab3.Tests.ClientsApiTests.UpdateClient_IsIdempotent_AndMissingClientReturns404 [44 ms]
+  Passed Kpz.Lab3.Tests.ClientsApiTests.GetClients_ReturnsPageMetadata_AndRejectsUnknownSortField [20 ms]
+  Passed Kpz.Lab3.Tests.ClientsApiTests.DeleteClient_RequiresAdmin_AndIsIdempotent [40 ms]
+  Passed Kpz.Lab3.Tests.ClientsApiTests.CreateClient_WithInvalidModel_Returns400WithFieldErrors [2 ms]
+  Passed Kpz.Lab3.Tests.ClientsApiTests.GetClients_WithoutToken_Returns401ProblemDetails [1 ms]
+  Passed Kpz.Lab3.Tests.ClientsApiTests.CreateClient_Returns201WithLocation_AndDuplicatePhoneReturns409 [13 ms]
+  Passed Kpz.Lab3.Tests.ClientsApiTests.DeleteClient_WithRequests_Returns409 [15 ms]
+Total tests: 19

@@ -1,0 +1,126 @@
+=== 400 Validation
+POST /api/v1/clients   (користувач: dispatcher1)
+{"fullName": "A", "phone": "0501234567", "email": "not-an-email"}
+--> HTTP 400  Content-Type: application/problem+json; charset=utf-8
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "Email": [
+      "Некоректна адреса e-mail."
+    ],
+    "Phone": [
+      "Телефон має бути у форматі +380XXXXXXXXX."
+    ],
+    "FullName": [
+      "ПІБ має містити від 2 до 150 символів."
+    ]
+  },
+  "traceId": "00-6ebda00562ee117a66de4623342bbcad-de0b2b75ec3044c8-00"
+}
+
+=== 201 Created
+POST /api/v1/clients   (користувач: dispatcher1)
+{"fullName": "Марта Коваль", "phone": "+380933647327", "email": "marta@example.com"}
+--> HTTP 201  Content-Type: application/json; charset=utf-8  Location: http://localhost:5080/api/v1/clients/805
+{
+  "id": 805,
+  "fullName": "Марта Коваль",
+  "phone": "+380933647327",
+  "email": "marta@example.com",
+  "addresses": []
+}
+
+=== 409 Conflict
+POST /api/v1/clients   (користувач: dispatcher1)
+{"fullName": "Інша Людина", "phone": "+380933647327", "email": null}
+--> HTTP 409  Content-Type: application/problem+json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+  "title": "Такий клієнт уже існує",
+  "status": 409,
+  "detail": "Клієнт із телефоном +380933647327 уже зареєстрований.",
+  "traceId": "00-9fb3b6d68149dc6493187552fedf114e-15839c8267d18543-00"
+}
+
+=== 401 Unauthorized
+GET /api/v1/clients   (без маркера)
+--> HTTP 401  Content-Type: application/problem+json; charset=utf-8
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+  "title": "Unauthorized",
+  "status": 401,
+  "traceId": "00-466c71f71111700880c6c1c9823b03ed-4b5e584e1acdd3c9-00"
+}
+
+=== 403 Forbidden
+GET /api/v1/clients   (користувач: tech2)
+--> HTTP 403  Content-Type: application/problem+json; charset=utf-8
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+  "title": "Forbidden",
+  "status": 403,
+  "traceId": "00-15383f041136e507d382727deedc3a77-bbb1e5f192b0c92d-00"
+}
+
+=== 404 Not Found
+GET /api/v1/requests/999999   (користувач: dispatcher1)
+--> HTTP 404  Content-Type: application/problem+json; charset=utf-8
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+  "title": "Ресурс не знайдено",
+  "status": 404,
+  "detail": "Заявку Id=999999 не знайдено.",
+  "traceId": "00-0d1ad8ed7ba3527712c0e5adcc13dd7e-b65f85a566a71070-00"
+}
+
+=== 422 Unprocessable Entity
+POST /api/v1/requests   (користувач: dispatcher1)
+{"clientId": 805, "addressId": 1, "technicianId": null, "description": "Не працює розетка", "scheduledDate": "2027-10-25", "slotStart": "10:00", "slotEnd": "12:00"}
+--> HTTP 422  Content-Type: application/problem+json
+{
+  "type": "https://tools.ietf.org/html/rfc4918#section-11.2",
+  "title": "Адреса не належить клієнту",
+  "status": 422,
+  "detail": "Адреса Id=1 не належить клієнту Id=805.",
+  "traceId": "00-043153bb6fd2ba27bc57f815aabb47a9-8159fe286f5a17d7-00"
+}
+
+=== 200 Paged list
+GET /api/v1/requests?technicianId=1&status=Completed&sortBy=totalAmount&sortDir=Desc&page=1&pageSize=2   (користувач: dispatcher1)
+--> HTTP 200  Content-Type: application/json; charset=utf-8
+{
+  "items": [
+    {
+      "id": 1414,
+      "scheduledDate": "2026-04-15",
+      "slotStart": "09:00:00",
+      "slotEnd": "11:00:00",
+      "status": "Completed",
+      "priority": "Low",
+      "clientName": "Наталія Литвин",
+      "address": "Винники, вул. Галицька 57, кв. 57",
+      "technicianName": "Олег Ковальчук",
+      "totalAmount": 3299.0
+    },
+    {
+      "id": 8407,
+      "scheduledDate": "2026-11-11",
+      "slotStart": "09:00:00",
+      "slotEnd": "11:00:00",
+      "status": "Completed",
+      "priority": "Low",
+      "clientName": "Наталія Гнатюк",
+      "address": "Львів, просп. Червоної Калини 37, кв. 67",
+      "technicianName": "Олег Ковальчук",
+      "totalAmount": 3299.0
+    }
+  ],
+  "page": 1,
+  "pageSize": 2,
+  "totalCount": 5003,
+  "totalPages": 2502,
+  "hasNextPage": true,
+  "hasPreviousPage": false
+}
